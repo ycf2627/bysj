@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.FeeBillMapper">
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.FeeBill">
+        <id column="id_ycf_yz" property="id_ycf_yz" />
+        <result column="dorm_id_ycf_yz" property="dorm_id_ycf_yz" />
+        <result column="type_ycf_yz" property="type_ycf_yz" />
+        <result column="amount_ycf_yz" property="amount_ycf_yz" />
+        <result column="period_ycf_yz" property="period_ycf_yz" />
+        <result column="create_time_ycf_yz" property="create_time_ycf_yz" />
+        <result column="status_ycf_yz" property="status_ycf_yz" />
+    </resultMap>
+
+    <select id="findByDormId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM fee_bills_ycf_yz WHERE dorm_id_ycf_yz = #{dorm_id_ycf_yz} ORDER BY create_time_ycf_yz DESC
+    </select>
+
+    <insert id="save_ycf_yz" parameterType="com.ycfyz.dormitory.entity.FeeBill" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO fee_bills_ycf_yz (dorm_id_ycf_yz, type_ycf_yz, amount_ycf_yz, period_ycf_yz, create_time_ycf_yz)
+        VALUES (#{dorm_id_ycf_yz}, #{type_ycf_yz}, #{amount_ycf_yz}, #{period_ycf_yz}, NOW())
+    </insert>
+
+    <update id="updateStatus_ycf_yz">
+        UPDATE fee_bills_ycf_yz SET status_ycf_yz = #{status_ycf_yz} WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <delete id="deleteById_ycf_yz">
+        DELETE FROM fee_bills_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </delete>
+</mapper> 

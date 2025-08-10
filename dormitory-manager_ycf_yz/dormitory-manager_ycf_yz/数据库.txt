@@ -1,0 +1,377 @@
+CREATE DATABASE IF NOT EXISTS dormitory_manager_ycf_yz;
+USE dormitory_manager_ycf_yz;
+
+-- 管理员表
+CREATE TABLE IF NOT EXISTS admins_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    username_ycf_yz VARCHAR(50) UNIQUE NOT NULL,
+    password_ycf_yz VARCHAR(255) NOT NULL,
+    role_ycf_yz VARCHAR(20) DEFAULT 'admin',
+    salt_ycf_yz VARCHAR(255)
+);
+
+-- 维修工表
+CREATE TABLE IF NOT EXISTS maintenance_workers_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    name_ycf_yz VARCHAR(50) NOT NULL,
+    phone_ycf_yz VARCHAR(20) NOT NULL,
+    specialty_ycf_yz VARCHAR(100)
+);
+
+-- 宿舍表
+CREATE TABLE IF NOT EXISTS dorms_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    building_ycf_yz VARCHAR(50) NOT NULL,
+    room_ycf_yz VARCHAR(20) NOT NULL,
+    capacity_ycf_yz INT DEFAULT 4,
+    floor_ycf_yz INT,
+    type_ycf_yz VARCHAR(20),
+    status_ycf_yz VARCHAR(20) DEFAULT 'available'
+);
+
+CREATE TABLE IF NOT EXISTS students_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    student_id_ycf_yz VARCHAR(50) UNIQUE NOT NULL,
+    name_ycf_yz VARCHAR(50) NOT NULL,
+    class_ycf_yz VARCHAR(50) NOT NULL,
+    phone_ycf_yz VARCHAR(20),
+    password_ycf_yz VARCHAR(255) NOT NULL,
+    dorm_id_ycf_yz INT,
+    gender_ycf_yz VARCHAR(10),
+    email_ycf_yz VARCHAR(100),
+    status_ycf_yz VARCHAR(20) DEFAULT 'active',
+    created_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (dorm_id_ycf_yz) REFERENCES dorms_ycf_yz(id_ycf_yz)
+);
+
+-- 归宿登记表
+CREATE TABLE IF NOT EXISTS dorm_checks_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    student_id_ycf_yz INT NOT NULL,
+    check_time_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    latitude_ycf_yz DOUBLE,
+    longitude_ycf_yz DOUBLE,
+    FOREIGN KEY (student_id_ycf_yz) REFERENCES students_ycf_yz(id_ycf_yz)
+);
+
+-- 打扫登记表
+CREATE TABLE IF NOT EXISTS cleaning_records_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    student_id_ycf_yz INT NOT NULL,
+    cleaning_date_ycf_yz DATE NOT NULL,
+    image_path_ycf_yz VARCHAR(255),
+    created_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id_ycf_yz) REFERENCES students_ycf_yz(id_ycf_yz)
+);
+
+-- 报修表
+CREATE TABLE IF NOT EXISTS repairs_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    student_id_ycf_yz INT NOT NULL,
+    description_ycf_yz TEXT NOT NULL,
+    image_path_ycf_yz VARCHAR(255),
+    status_ycf_yz VARCHAR(20) DEFAULT 'pending',
+    repair_type_ycf_yz VARCHAR(50),
+    priority_ycf_yz INT DEFAULT 0,
+    estimated_completion_ycf_yz DATETIME,
+    created_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    worker_id_ycf_yz INT,
+    FOREIGN KEY (student_id_ycf_yz) REFERENCES students_ycf_yz(id_ycf_yz),
+    FOREIGN KEY (worker_id_ycf_yz) REFERENCES maintenance_workers_ycf_yz(id_ycf_yz)
+);
+
+-- 宿舍分配表
+CREATE TABLE IF NOT EXISTS dorm_assignments_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    student_id_ycf_yz INT NOT NULL UNIQUE,
+    dorm_id_ycf_yz INT NOT NULL,
+    assigned_by_ycf_yz INT,
+    assigned_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id_ycf_yz) REFERENCES students_ycf_yz(id_ycf_yz),
+    FOREIGN KEY (dorm_id_ycf_yz) REFERENCES dorms_ycf_yz(id_ycf_yz),
+    FOREIGN KEY (assigned_by_ycf_yz) REFERENCES admins_ycf_yz(id_ycf_yz)
+);
+
+-- 宿舍公告表
+CREATE TABLE IF NOT EXISTS dorm_notices_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    title_ycf_yz VARCHAR(100) NOT NULL,
+    content_ycf_yz TEXT NOT NULL,
+    type_ycf_yz VARCHAR(20) NOT NULL,
+    publish_by_ycf_yz INT NOT NULL,
+    target_type_ycf_yz VARCHAR(20) NOT NULL,
+    target_id_ycf_yz INT,
+    status_ycf_yz VARCHAR(20) DEFAULT 'active',
+    created_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (publish_by_ycf_yz) REFERENCES admins_ycf_yz(id_ycf_yz)
+);
+
+-- 公告阅读记录表
+CREATE TABLE IF NOT EXISTS notice_reads_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    notice_id_ycf_yz INT NOT NULL,
+    student_id_ycf_yz INT NOT NULL,
+    read_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (notice_id_ycf_yz) REFERENCES dorm_notices_ycf_yz(id_ycf_yz),
+    FOREIGN KEY (student_id_ycf_yz) REFERENCES students_ycf_yz(id_ycf_yz)
+);
+
+
+
+-- 宿舍调换申请表
+CREATE TABLE IF NOT EXISTS dorm_swap_applications_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    student_id_ycf_yz INT NOT NULL,
+    current_dorm_id_ycf_yz INT NOT NULL,
+    target_dorm_id_ycf_yz INT NOT NULL,
+    reason_ycf_yz TEXT NOT NULL,
+    status_ycf_yz VARCHAR(20) DEFAULT 'pending',
+    handled_by_ycf_yz INT,
+    handled_at_ycf_yz DATETIME,
+    created_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id_ycf_yz) REFERENCES students_ycf_yz(id_ycf_yz),
+    FOREIGN KEY (current_dorm_id_ycf_yz) REFERENCES dorms_ycf_yz(id_ycf_yz),
+    FOREIGN KEY (target_dorm_id_ycf_yz) REFERENCES dorms_ycf_yz(id_ycf_yz),
+    FOREIGN KEY (handled_by_ycf_yz) REFERENCES admins_ycf_yz(id_ycf_yz)
+);
+
+-- 调换申请附件表
+CREATE TABLE IF NOT EXISTS swap_attachments_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    application_id_ycf_yz INT NOT NULL,
+    file_path_ycf_yz VARCHAR(255) NOT NULL,
+    file_type_ycf_yz VARCHAR(50) NOT NULL,
+    created_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (application_id_ycf_yz) REFERENCES dorm_swap_applications_ycf_yz(id_ycf_yz)
+);
+
+CREATE TABLE IF NOT EXISTS operation_logs_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    operator_id_ycf_yz INT NOT NULL,
+    operation_type_ycf_yz VARCHAR(50) NOT NULL,
+    operation_content_ycf_yz TEXT,
+    ip_address_ycf_yz VARCHAR(50),
+    created_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX idx_student_id ON students_ycf_yz(student_id_ycf_yz);
+CREATE INDEX idx_dorm_id ON students_ycf_yz(dorm_id_ycf_yz);
+CREATE INDEX idx_repair_status ON repairs_ycf_yz(status_ycf_yz);
+CREATE INDEX idx_repair_student ON repairs_ycf_yz(student_id_ycf_yz);
+CREATE INDEX idx_cleaning_date ON cleaning_records_ycf_yz(cleaning_date_ycf_yz);
+CREATE INDEX idx_notice_target ON dorm_notices_ycf_yz(target_type_ycf_yz, target_id_ycf_yz);
+CREATE INDEX idx_swap_status ON dorm_swap_applications_ycf_yz(status_ycf_yz);
+
+
+-- 物品表
+CREATE TABLE IF NOT EXISTS item_ycf_yz (
+    id_ycf_yz BIGINT PRIMARY KEY AUTO_INCREMENT,
+    dorm_id_ycf_yz INT NOT NULL COMMENT '所属宿舍ID',  -- 这里改为 INT
+    name_ycf_yz VARCHAR(50) NOT NULL COMMENT '物品名称',
+    count_ycf_yz INT NOT NULL DEFAULT 1 COMMENT '数量',
+    status_ycf_yz VARCHAR(20) NOT NULL DEFAULT 'available' COMMENT '状态：available-可借用，borrowed-已借出',
+    create_time_ycf_yz DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time_ycf_yz DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    FOREIGN KEY (dorm_id_ycf_yz) REFERENCES dorms_ycf_yz(id_ycf_yz)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='物品表';
+
+-- 物品借用记录表
+CREATE TABLE IF NOT EXISTS item_borrow_ycf_yz (
+    id_ycf_yz BIGINT PRIMARY KEY AUTO_INCREMENT,
+    item_id_ycf_yz BIGINT NOT NULL COMMENT '物品ID',
+    student_id_ycf_yz INT NOT NULL COMMENT '借用人ID',
+    status_ycf_yz VARCHAR(20) NOT NULL DEFAULT 'borrowed' COMMENT '状态：borrowed-借用中，returned-已归还',
+    borrow_time_ycf_yz DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '借用时间',
+    return_time_ycf_yz DATETIME COMMENT '归还时间',
+    create_time_ycf_yz DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time_ycf_yz DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    FOREIGN KEY (item_id_ycf_yz) REFERENCES item_ycf_yz(id_ycf_yz),
+    FOREIGN KEY (student_id_ycf_yz) REFERENCES students_ycf_yz(id_ycf_yz)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='物品借用记录表';
+
+-- 添加索引
+CREATE INDEX idx_item_dorm ON item_ycf_yz(dorm_id_ycf_yz);
+CREATE INDEX idx_borrow_student ON item_borrow_ycf_yz(student_id_ycf_yz);
+CREATE INDEX idx_borrow_item ON item_borrow_ycf_yz(item_id_ycf_yz);
+
+CREATE TABLE IF NOT EXISTS dorm_quit_applications_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    student_id_ycf_yz VARCHAR(50) NOT NULL,
+    reason_ycf_yz TEXT NOT NULL,
+    status_ycf_yz VARCHAR(20) DEFAULT 'pending',
+    created_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+   ALTER TABLE students_ycf_yz
+   ADD COLUMN college_ycf_yz VARCHAR(100),
+   ADD COLUMN major_ycf_yz VARCHAR(100),
+   ADD COLUMN grade_ycf_yz VARCHAR(20);
+
+-- 1. 给打扫登记表 cleaning_records_ycf_yz 增加 dorm_id_ycf_yz 字段
+ALTER TABLE cleaning_records_ycf_yz
+ADD COLUMN dorm_id_ycf_yz INT AFTER student_id_ycf_yz;
+
+-- 2. 给归宿登记表 dorm_checks_ycf_yz 增加 status_ycf_yz 字段
+ALTER TABLE dorm_checks_ycf_yz
+ADD COLUMN status_ycf_yz VARCHAR(20) DEFAULT 'normal' AFTER check_time_ycf_yz;
+
+ALTER TABLE dorm_checks_ycf_yz
+ADD COLUMN score_ycf_yz INT DEFAULT 0 COMMENT '卫生评分';
+
+ALTER TABLE dorm_checks_ycf_yz
+  ADD COLUMN dorm_id_ycf_yz BIGINT NOT NULL COMMENT '宿舍ID_ycf_yz';
+
+-- 补全历史数据（假设有 student_id_ycf_yz -> dorm_id_ycf_yz 的映射）
+UPDATE dorm_checks_ycf_yz dc
+JOIN students_ycf_yz s ON dc.student_id_ycf_yz = s.student_id_ycf_yz
+SET dc.dorm_id_ycf_yz = s.dorm_id_ycf_yz;
+
+-- 1. 修改 dorm_quit_applications_ycf_yz 表的 student_id_ycf_yz 字段类型
+ALTER TABLE dorm_quit_applications_ycf_yz 
+MODIFY COLUMN student_id_ycf_yz INT NOT NULL,
+ADD FOREIGN KEY (student_id_ycf_yz) REFERENCES students_ycf_yz(id_ycf_yz);
+
+-- 2. 添加 dorm_quit_applications_ycf_yz 表的状态索引
+CREATE INDEX idx_quit_status_ycf_yz ON dorm_quit_applications_ycf_yz(status_ycf_yz);
+
+-- 3. 添加 cleaning_records_ycf_yz 表的宿舍ID索引
+CREATE INDEX idx_cleaning_dorm_ycf_yz ON cleaning_records_ycf_yz(dorm_id_ycf_yz);
+
+-- 4. 修改 dorm_checks_ycf_yz 表的 dorm_id_ycf_yz 字段类型
+ALTER TABLE dorm_checks_ycf_yz 
+MODIFY COLUMN dorm_id_ycf_yz INT NOT NULL COMMENT '宿舍ID_ycf_yz';
+
+ALTER TABLE students_ycf_yz
+ADD COLUMN avatar_ycf_yz VARCHAR(255) DEFAULT NULL COMMENT '头像路径_ycf_yz';
+
+ALTER TABLE students_ycf_yz
+ADD COLUMN update_time_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间_ycf_yz';
+
+ALTER TABLE dorm_swap_applications_ycf_yz
+ADD COLUMN comment_ycf_yz VARCHAR(255) DEFAULT NULL COMMENT '处理备注';
+
+
+ALTER TABLE dorm_quit_applications_ycf_yz
+ADD COLUMN comment_ycf_yz VARCHAR(255) NULL COMMENT '审核备注';
+
+
+ALTER TABLE dorm_checks_ycf_yz ADD COLUMN location_ycf_yz VARCHAR(255) DEFAULT NULL COMMENT '定位地址_ycf_yz';
+
+ALTER TABLE students_ycf_yz
+ADD COLUMN create_time_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP;
+
+-- 费用账单表
+CREATE TABLE IF NOT EXISTS fee_bills_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+    dorm_id_ycf_yz INT NOT NULL COMMENT '宿舍ID',
+    type_ycf_yz VARCHAR(16) NOT NULL COMMENT '账单类型（水费/电费）',
+    amount_ycf_yz DECIMAL(10,2) NOT NULL COMMENT '总金额',
+    period_ycf_yz VARCHAR(16) NOT NULL COMMENT '账单周期',
+    create_time_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    FOREIGN KEY (dorm_id_ycf_yz) REFERENCES dorms_ycf_yz(id_ycf_yz)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='费用账单表';
+
+-- 费用分摊表
+CREATE TABLE IF NOT EXISTS fee_shares_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+    bill_id_ycf_yz INT NOT NULL COMMENT '账单ID',
+    student_id_ycf_yz VARCHAR(32) NOT NULL COMMENT '学生学号',
+    name_ycf_yz VARCHAR(32) COMMENT '学生姓名',
+    amount_ycf_yz DECIMAL(10,2) NOT NULL COMMENT '应缴金额',
+    status_ycf_yz VARCHAR(16) DEFAULT 'unpaid' COMMENT '状态（paid/unpaid）',
+    pay_time_ycf_yz DATETIME DEFAULT NULL COMMENT '缴费时间',
+    FOREIGN KEY (bill_id_ycf_yz) REFERENCES fee_bills_ycf_yz(id_ycf_yz)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='费用分摊表';
+
+ALTER TABLE fee_shares_ycf_yz 
+MODIFY COLUMN student_id_ycf_yz VARCHAR(50) NOT NULL COMMENT '学生学号',
+MODIFY COLUMN name_ycf_yz VARCHAR(50) COMMENT '学生姓名';
+
+ALTER TABLE fee_shares_ycf_yz
+ADD CONSTRAINT fk_fee_share_student 
+FOREIGN KEY (student_id_ycf_yz) 
+REFERENCES students_ycf_yz(student_id_ycf_yz);
+
+-- 账单表索引
+CREATE INDEX idx_fee_bill_dorm ON fee_bills_ycf_yz(dorm_id_ycf_yz);
+
+-- 分摊表索引
+CREATE INDEX idx_fee_share_bill ON fee_shares_ycf_yz(bill_id_ycf_yz);
+CREATE INDEX idx_fee_share_student ON fee_shares_ycf_yz(student_id_ycf_yz);
+CREATE INDEX idx_fee_share_status ON fee_shares_ycf_yz(status_ycf_yz);
+
+ALTER TABLE fee_bills_ycf_yz ADD COLUMN status_ycf_yz VARCHAR(16) DEFAULT 'unpaid' COMMENT '账单状态';
+
+CREATE TABLE fee_bill_types_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    name_ycf_yz VARCHAR(32) NOT NULL
+);
+
+   RENAME TABLE fee_shares_ycf_yz TO fee_payments_ycf_yz;
+	 
+	 -- 1. 重命名分摊表为缴费表
+RENAME TABLE fee_shares_ycf_yz TO fee_payments_ycf_yz;
+
+-- 2. 重命名索引
+ALTER TABLE fee_payments_ycf_yz RENAME INDEX idx_fee_share_bill TO idx_fee_payment_bill;
+ALTER TABLE fee_payments_ycf_yz RENAME INDEX idx_fee_share_student TO idx_fee_payment_student;
+ALTER TABLE fee_payments_ycf_yz RENAME INDEX idx_fee_share_status TO idx_fee_payment_status;
+
+-- 3. 更新账单类型表内容
+DELETE FROM fee_bill_types_ycf_yz WHERE name_ycf_yz NOT IN ('水费', '电费', '水电费');
+
+  INSERT INTO fee_bill_types_ycf_yz (name_ycf_yz) VALUES ('水费'),('电费'),('水电费');
+	
+	UPDATE fee_payments_ycf_yz p
+JOIN students_ycf_yz s ON p.student_id_ycf_yz = s.student_id_ycf_yz
+SET p.name_ycf_yz = s.name_ycf_yz
+WHERE (p.name_ycf_yz IS NULL OR p.name_ycf_yz = '');
+
+ALTER TABLE maintenance_workers_ycf_yz
+ADD COLUMN password_ycf_yz VARCHAR(255) NOT NULL DEFAULT '';
+
+UPDATE maintenance_workers_ycf_yz SET password_ycf_yz = '123456' WHERE phone_ycf_yz = '13900000001';
+
+ALTER TABLE repairs_ycf_yz MODIFY COLUMN priority_ycf_yz VARCHAR(16);
+
+ALTER TABLE repairs_ycf_yz
+ADD COLUMN finish_image_ycf_yz VARCHAR(255) DEFAULT NULL COMMENT '完成图片',
+ADD COLUMN finish_comment_ycf_yz VARCHAR(255) DEFAULT NULL COMMENT '完成评价';
+
+ALTER TABLE repairs_ycf_yz
+ADD COLUMN finish_time_ycf_yz DATETIME DEFAULT NULL COMMENT '维修完成时间';
+
+ALTER TABLE repairs_ycf_yz
+ADD COLUMN remark_ycf_yz VARCHAR(255) DEFAULT NULL COMMENT '备注_ycf_yz';
+
+ALTER TABLE dorms_ycf_yz
+ADD COLUMN balance_ycf_yz DECIMAL(10,2) DEFAULT 0 COMMENT '宿舍余额_ycf_yz';
+
+CREATE TABLE IF NOT EXISTS dorm_recharge_ycf_yz (
+    id_ycf_yz INT PRIMARY KEY AUTO_INCREMENT,
+    dorm_id_ycf_yz INT NOT NULL,
+    student_id_ycf_yz INT NOT NULL,
+    amount_ycf_yz DECIMAL(10,2) NOT NULL,
+    recharge_time_ycf_yz DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (dorm_id_ycf_yz) REFERENCES dorms_ycf_yz(id_ycf_yz),
+    FOREIGN KEY (student_id_ycf_yz) REFERENCES students_ycf_yz(id_ycf_yz)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='宿舍充值记录表_ycf_yz';
+
+
+
+
+
+
+
+
+
+
+
+这是我在Navicat中数据库的数据，你了解一下。如果你要新增或者修改数据库可与我沟通。
+
+
+
+

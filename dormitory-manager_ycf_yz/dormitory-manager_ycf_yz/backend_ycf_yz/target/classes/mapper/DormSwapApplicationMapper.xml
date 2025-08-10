@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.DormSwapApplicationMapper">
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.DormSwapApplication">
+        <id column="id_ycf_yz" property="id_ycf_yz" />
+        <result column="student_id_ycf_yz" property="student_id_ycf_yz" />
+        <result column="current_dorm_id_ycf_yz" property="current_dorm_id_ycf_yz" />
+        <result column="target_dorm_id_ycf_yz" property="target_dorm_id_ycf_yz" />
+        <result column="reason_ycf_yz" property="reason_ycf_yz" />
+        <result column="status_ycf_yz" property="status_ycf_yz" />
+        <result column="handled_by_ycf_yz" property="handled_by_ycf_yz" />
+        <result column="handled_at_ycf_yz" property="handled_at_ycf_yz" />
+        <result column="created_at_ycf_yz" property="created_at_ycf_yz" />
+        <result column="updated_at_ycf_yz" property="updated_at_ycf_yz" />
+        <result column="comment_ycf_yz" property="comment_ycf_yz" />
+    </resultMap>
+
+    <resultMap id="VOResultMap" type="com.ycfyz.dormitory.entity.DormSwapApplicationVO">
+        <id column="id_ycf_yz" property="id_ycf_yz" />
+        <result column="student_id_ycf_yz" property="student_id_ycf_yz" />
+        <result column="current_dorm_id_ycf_yz" property="current_dorm_id_ycf_yz" />
+        <result column="target_dorm_id_ycf_yz" property="target_dorm_id_ycf_yz" />
+        <result column="reason_ycf_yz" property="reason_ycf_yz" />
+        <result column="status_ycf_yz" property="status_ycf_yz" />
+        <result column="handled_by_ycf_yz" property="handled_by_ycf_yz" />
+        <result column="handled_at_ycf_yz" property="handled_at_ycf_yz" />
+        <result column="created_at_ycf_yz" property="created_at_ycf_yz" />
+        <result column="updated_at_ycf_yz" property="updated_at_ycf_yz" />
+        <result column="comment_ycf_yz" property="comment_ycf_yz" />
+        <result column="current_dorm_name_ycf_yz" property="current_dorm_name_ycf_yz" />
+        <result column="target_dorm_name_ycf_yz" property="target_dorm_name_ycf_yz" />
+    </resultMap>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.DormSwapApplication" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO dorm_swap_applications_ycf_yz (
+            student_id_ycf_yz,
+            current_dorm_id_ycf_yz,
+            target_dorm_id_ycf_yz,
+            reason_ycf_yz,
+            status_ycf_yz,
+            handled_by_ycf_yz,
+            handled_at_ycf_yz,
+            created_at_ycf_yz,
+            updated_at_ycf_yz
+        ) VALUES (
+            #{student_id_ycf_yz},
+            #{current_dorm_id_ycf_yz},
+            #{target_dorm_id_ycf_yz},
+            #{reason_ycf_yz},
+            #{status_ycf_yz},
+            #{handled_by_ycf_yz},
+            #{handled_at_ycf_yz},
+            NOW(),
+            NOW()
+        )
+    </insert>
+
+    <select id="findByStudentId_ycf_yz" resultMap="VOResultMap">
+        SELECT a.*, 
+               CONCAT(d1.building_ycf_yz, '-', d1.room_ycf_yz) AS current_dorm_name_ycf_yz,
+               CONCAT(d2.building_ycf_yz, '-', d2.room_ycf_yz) AS target_dorm_name_ycf_yz
+        FROM dorm_swap_applications_ycf_yz a
+        LEFT JOIN dorms_ycf_yz d1 ON a.current_dorm_id_ycf_yz = d1.id_ycf_yz
+        LEFT JOIN dorms_ycf_yz d2 ON a.target_dorm_id_ycf_yz = d2.id_ycf_yz
+        WHERE a.student_id_ycf_yz = #{student_id_ycf_yz}
+        ORDER BY a.created_at_ycf_yz DESC
+    </select>
+
+    <select id="findById_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM dorm_swap_applications_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+
+    <select id="findAll_ycf_yz" resultType="map">
+        SELECT 
+            a.*, 
+            s.name_ycf_yz AS student_name_ycf_yz,
+            s.student_id_ycf_yz AS student_id_card_ycf_yz,
+            d1.room_ycf_yz AS current_dorm_room_ycf_yz,
+            d2.room_ycf_yz AS target_dorm_room_ycf_yz
+        FROM dorm_swap_applications_ycf_yz a
+        LEFT JOIN students_ycf_yz s ON a.student_id_ycf_yz = s.id_ycf_yz
+        LEFT JOIN dorms_ycf_yz d1 ON a.current_dorm_id_ycf_yz = d1.id_ycf_yz
+        LEFT JOIN dorms_ycf_yz d2 ON a.target_dorm_id_ycf_yz = d2.id_ycf_yz
+        ORDER BY a.created_at_ycf_yz DESC
+    </select>
+
+    <update id="update_ycf_yz" parameterType="com.ycfyz.dormitory.entity.DormSwapApplication">
+        UPDATE dorm_swap_applications_ycf_yz
+        SET
+            status_ycf_yz = #{status_ycf_yz},
+            handled_by_ycf_yz = #{handled_by_ycf_yz},
+            handled_at_ycf_yz = NOW(),
+            comment_ycf_yz = #{comment_ycf_yz},
+            updated_at_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+</mapper> 

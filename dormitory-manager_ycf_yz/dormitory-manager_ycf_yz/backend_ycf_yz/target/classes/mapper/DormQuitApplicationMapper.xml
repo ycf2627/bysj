@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.DormQuitApplicationMapper">
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.DormQuitApplication">
+        <id column="id_ycf_yz" property="id_ycf_yz" />
+        <result column="student_id_ycf_yz" property="student_id_ycf_yz" />
+        <result column="reason_ycf_yz" property="reason_ycf_yz" />
+        <result column="status_ycf_yz" property="status_ycf_yz" />
+        <result column="created_at_ycf_yz" property="created_at_ycf_yz" />
+        <result column="updated_at_ycf_yz" property="updated_at_ycf_yz" />
+    </resultMap>
+
+    <resultMap id="VOResultMap" type="com.ycfyz.dormitory.entity.DormQuitApplicationVO">
+        <id column="id_ycf_yz" property="id_ycf_yz" />
+        <result column="student_id_ycf_yz" property="student_id_ycf_yz" />
+        <result column="student_name_ycf_yz" property="student_name_ycf_yz" />
+        <result column="student_id_card_ycf_yz" property="student_id_card_ycf_yz" />
+        <result column="dorm_room_ycf_yz" property="dorm_room_ycf_yz" />
+        <result column="reason_ycf_yz" property="reason_ycf_yz" />
+        <result column="status_ycf_yz" property="status_ycf_yz" />
+        <result column="comment_ycf_yz" property="comment_ycf_yz" />
+        <result column="created_at_ycf_yz" property="created_at_ycf_yz" />
+        <result column="handled_at_ycf_yz" property="handled_at_ycf_yz" />
+    </resultMap>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.DormQuitApplication" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO dorm_quit_applications_ycf_yz (
+            student_id_ycf_yz,
+            reason_ycf_yz,
+            status_ycf_yz,
+            created_at_ycf_yz,
+            updated_at_ycf_yz
+        ) VALUES (
+            #{student_id_ycf_yz},
+            #{reason_ycf_yz},
+            #{status_ycf_yz},
+            NOW(),
+            NOW()
+        )
+    </insert>
+
+    <select id="findByStudentId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM dorm_quit_applications_ycf_yz WHERE student_id_ycf_yz = #{student_id_ycf_yz} ORDER BY created_at_ycf_yz DESC
+    </select>
+
+    <select id="findById_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM dorm_quit_applications_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+
+    <select id="findAll_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM dorm_quit_applications_ycf_yz
+    </select>
+
+    <select id="findAllWithStudentDorm_ycf_yz" resultMap="VOResultMap">
+        SELECT a.id_ycf_yz, a.student_id_ycf_yz, s.name_ycf_yz AS student_name_ycf_yz, s.student_id_ycf_yz AS student_id_card_ycf_yz,
+               d.room_ycf_yz AS dorm_room_ycf_yz, a.reason_ycf_yz, a.status_ycf_yz, a.comment_ycf_yz, a.created_at_ycf_yz, a.updated_at_ycf_yz AS handled_at_ycf_yz
+        FROM dorm_quit_applications_ycf_yz a
+        LEFT JOIN students_ycf_yz s ON a.student_id_ycf_yz = s.id_ycf_yz
+        LEFT JOIN dorms_ycf_yz d ON s.dorm_id_ycf_yz = d.id_ycf_yz
+    </select>
+
+    <update id="update_ycf_yz" parameterType="com.ycfyz.dormitory.entity.DormQuitApplication">
+        UPDATE dorm_quit_applications_ycf_yz
+        SET
+            reason_ycf_yz = #{reason_ycf_yz},
+            status_ycf_yz = #{status_ycf_yz},
+            comment_ycf_yz = #{comment_ycf_yz},
+            updated_at_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+</mapper> 

@@ -1,0 +1,81 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/dormitory_manager_ycf_yz?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 123456
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  application:
+    name: dormitory-manager
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+# SpringDoc OpenAPI 配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    doc-expansion: none
+    default-models-expand-depth: -1
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  packages-to-scan: com.ycfyz.dormitory.controller
+  show-actuator: false
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.ycfyz.dormitory.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: dormitory_ycf_yz_secret_key
+  expiration: 86400000 # 24小时
+
+file:
+  upload:
+    path: C:/Users/17520/Desktop/dormitory-manager_ycf_yz/uploads/
+
+gps:
+  dorm-latitude: 39.9042 # 宿舍纬度
+  dorm-longitude: 116.4074 # 宿舍经度
+  check-radius: 100 # 签到范围半径（米）
+
+logging:
+  level:
+    root: warn
+    com.ycfyz: DEBUG
+    org.springdoc: INFO
+  file:
+    name: ${user.home}/dormitory/logs/application.log
+    max-size: 10MB
+    max-history: 7
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+amap:
+  key: ce2c9663a14264f09f82bfe1c52a6dc6
+  key_ycf_yz: MT7BZ-XE3CJ-7JIF2-DZMT3-EEGKT-WGBRD
+  security-js-code:

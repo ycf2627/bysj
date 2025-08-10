@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.SanitationTaskMapper">
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.SanitationTask">
+        <id column="id_ycf_yz" property="id_ycf_yz" />
+        <result column="dorm_id_ycf_yz" property="dorm_id_ycf_yz" />
+        <result column="student_id_ycf_yz" property="student_id_ycf_yz" />
+        <result column="week_ycf_yz" property="week_ycf_yz" />
+        <result column="remark_ycf_yz" property="remark_ycf_yz" />
+        <result column="image_path_ycf_yz" property="image_path_ycf_yz" />
+        <result column="status_ycf_yz" property="status_ycf_yz" />
+        <result column="create_time_ycf_yz" property="create_time_ycf_yz" />
+        <result column="update_time_ycf_yz" property="update_time_ycf_yz" />
+    </resultMap>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.SanitationTask" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO sanitation_tasks_ycf_yz (
+            dorm_id_ycf_yz, student_id_ycf_yz, week_ycf_yz, remark_ycf_yz, image_path_ycf_yz, status_ycf_yz, create_time_ycf_yz, update_time_ycf_yz
+        ) VALUES (
+            #{dorm_id_ycf_yz}, #{student_id_ycf_yz}, #{week_ycf_yz}, #{remark_ycf_yz}, #{image_path_ycf_yz}, #{status_ycf_yz}, NOW(), NOW()
+        )
+    </insert>
+
+    <update id="claimTask_ycf_yz">
+        UPDATE sanitation_tasks_ycf_yz SET student_id_ycf_yz = #{student_id_ycf_yz}, status_ycf_yz = 'pending', update_time_ycf_yz = NOW()
+        WHERE dorm_id_ycf_yz = #{dorm_id_ycf_yz} AND week_ycf_yz = #{week_ycf_yz}
+    </update>
+
+    <update id="register_ycf_yz" parameterType="com.ycfyz.dormitory.entity.SanitationTask">
+        UPDATE sanitation_tasks_ycf_yz
+        SET remark_ycf_yz = #{remark_ycf_yz}, image_path_ycf_yz = #{image_path_ycf_yz}, status_ycf_yz = 'finished', update_time_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <select id="findCurrentByStudent_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM sanitation_tasks_ycf_yz WHERE student_id_ycf_yz = #{student_id_ycf_yz} AND week_ycf_yz = #{week_ycf_yz} LIMIT 1
+    </select>
+
+    <select id="findByDormId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM sanitation_tasks_ycf_yz WHERE dorm_id_ycf_yz = #{dorm_id_ycf_yz} ORDER BY week_ycf_yz DESC, create_time_ycf_yz DESC
+    </select>
+</mapper> 

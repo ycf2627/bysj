@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.RepairMapper">
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.Repair">
+        <id column="id_ycf_yz" property="id_ycf_yz"/>
+        <result column="student_id_ycf_yz" property="student_id_ycf_yz"/>
+        <result column="student_name_ycf_yz" property="student_name_ycf_yz"/>
+        <result column="dorm_room_ycf_yz" property="dorm_room_ycf_yz"/>
+        <result column="description_ycf_yz" property="description_ycf_yz"/>
+        <result column="image_path_ycf_yz" property="image_path_ycf_yz"/>
+        <result column="status_ycf_yz" property="status_ycf_yz"/>
+        <result column="repair_type_ycf_yz" property="repair_type_ycf_yz"/>
+        <result column="priority_ycf_yz" property="priority_ycf_yz"/>
+        <result column="estimated_completion_ycf_yz" property="estimated_completion_ycf_yz"/>
+        <result column="created_at_ycf_yz" property="created_at_ycf_yz"/>
+        <result column="updated_at_ycf_yz" property="updated_at_ycf_yz"/>
+        <result column="worker_id_ycf_yz" property="worker_id_ycf_yz"/>
+        <result column="finish_image_ycf_yz" property="finish_image_ycf_yz"/>
+        <result column="finish_comment_ycf_yz" property="finish_comment_ycf_yz"/>
+        <result column="finish_time_ycf_yz" property="finish_time_ycf_yz"/>
+    </resultMap>
+
+    <select id="findById_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM repairs_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+
+    <select id="findAll_ycf_yz" resultMap="BaseResultMap">
+        SELECT r.*, s.name_ycf_yz AS student_name_ycf_yz, CONCAT(d.building_ycf_yz, '-', d.room_ycf_yz) AS dorm_room_ycf_yz
+        FROM repairs_ycf_yz r
+        LEFT JOIN students_ycf_yz s ON r.student_id_ycf_yz = s.id_ycf_yz
+        LEFT JOIN dorms_ycf_yz d ON s.dorm_id_ycf_yz = d.id_ycf_yz
+        ORDER BY r.created_at_ycf_yz DESC
+    </select>
+
+    <select id="findByDormId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM repairs_ycf_yz WHERE dorm_id_ycf_yz = #{dorm_id_ycf_yz} ORDER BY created_at_ycf_yz DESC
+    </select>
+
+    <select id="findByStudentId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM repairs_ycf_yz WHERE student_id_ycf_yz = #{student_id_ycf_yz} ORDER BY created_at_ycf_yz DESC
+    </select>
+
+    <select id="findByStatus_ycf_yz" resultMap="BaseResultMap">
+        SELECT r.*, s.name_ycf_yz AS student_name_ycf_yz, CONCAT(d.building_ycf_yz, '-', d.room_ycf_yz) AS dorm_room_ycf_yz
+        FROM repairs_ycf_yz r
+        LEFT JOIN students_ycf_yz s ON r.student_id_ycf_yz = s.id_ycf_yz
+        LEFT JOIN dorms_ycf_yz d ON s.dorm_id_ycf_yz = d.id_ycf_yz
+        WHERE r.status_ycf_yz = #{status_ycf_yz}
+        ORDER BY r.created_at_ycf_yz DESC
+    </select>
+
+    <select id="findByType_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM repairs_ycf_yz WHERE repair_type_ycf_yz = #{repair_type_ycf_yz} ORDER BY created_at_ycf_yz DESC
+    </select>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.Repair" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO repairs_ycf_yz (
+            student_id_ycf_yz, description_ycf_yz, image_path_ycf_yz, status_ycf_yz, repair_type_ycf_yz, priority_ycf_yz, estimated_completion_ycf_yz, created_at_ycf_yz, updated_at_ycf_yz, worker_id_ycf_yz, finish_image_ycf_yz, finish_comment_ycf_yz, finish_time_ycf_yz
+        ) VALUES (
+            #{student_id_ycf_yz}, #{description_ycf_yz}, #{image_path_ycf_yz}, #{status_ycf_yz}, #{repair_type_ycf_yz}, #{priority_ycf_yz}, #{estimated_completion_ycf_yz}, NOW(), NOW(), #{worker_id_ycf_yz}, #{finish_image_ycf_yz}, #{finish_comment_ycf_yz}, #{finish_time_ycf_yz}
+        )
+    </insert>
+
+    <update id="update_ycf_yz" parameterType="com.ycfyz.dormitory.entity.Repair">
+        UPDATE repairs_ycf_yz
+        SET student_id_ycf_yz = #{student_id_ycf_yz},
+            description_ycf_yz = #{description_ycf_yz},
+            image_path_ycf_yz = #{image_path_ycf_yz},
+            status_ycf_yz = #{status_ycf_yz},
+            repair_type_ycf_yz = #{repair_type_ycf_yz},
+            priority_ycf_yz = #{priority_ycf_yz},
+            estimated_completion_ycf_yz = #{estimated_completion_ycf_yz},
+            updated_at_ycf_yz = NOW(),
+            worker_id_ycf_yz = #{worker_id_ycf_yz},
+            finish_image_ycf_yz = #{finish_image_ycf_yz},
+            finish_comment_ycf_yz = #{finish_comment_ycf_yz},
+            finish_time_ycf_yz = #{finish_time_ycf_yz}
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <delete id="deleteById_ycf_yz">
+        DELETE FROM repairs_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </delete>
+
+    <update id="updateStatus_ycf_yz">
+        UPDATE repairs_ycf_yz
+        SET status_ycf_yz = #{status_ycf_yz},
+            updated_at_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <update id="updateRepairman_ycf_yz">
+        UPDATE repairs_ycf_yz
+        SET worker_id_ycf_yz = #{worker_id_ycf_yz},
+            updated_at_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+</mapper> 

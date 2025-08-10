@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dao.DormDao_ycf_yz">
+    
+    <resultMap id="dormMap_ycf_yz" type="com.ycfyz.entity.Dorm_ycf_yz">
+        <id property="id_ycf_yz" column="id_ycf_yz"/>
+        <result property="building_ycf_yz" column="building_ycf_yz"/>
+        <result property="room_number_ycf_yz" column="room_number_ycf_yz"/>
+        <result property="capacity_ycf_yz" column="capacity_ycf_yz"/>
+        <result property="current_occupancy_ycf_yz" column="current_occupancy_ycf_yz"/>
+        <result property="status_ycf_yz" column="status_ycf_yz"/>
+    </resultMap>
+    
+    <select id="getDormById_ycf_yz" resultMap="dormMap_ycf_yz">
+        SELECT * FROM dorm_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+    
+    <select id="getAllDorms_ycf_yz" resultMap="dormMap_ycf_yz">
+        SELECT * FROM dorm_ycf_yz
+    </select>
+    
+    <select id="getDormsByBuilding_ycf_yz" resultMap="dormMap_ycf_yz">
+        SELECT * FROM dorm_ycf_yz WHERE building_ycf_yz = #{building_ycf_yz}
+    </select>
+    
+    <select id="getAvailableDorms_ycf_yz" resultMap="dormMap_ycf_yz">
+        SELECT * FROM dorm_ycf_yz 
+        WHERE current_occupancy_ycf_yz &lt; capacity_ycf_yz 
+        AND status_ycf_yz = 'AVAILABLE'
+    </select>
+    
+    <insert id="addDorm_ycf_yz" parameterType="com.ycfyz.entity.Dorm_ycf_yz">
+        INSERT INTO dorm_ycf_yz (
+            building_ycf_yz, room_number_ycf_yz, capacity_ycf_yz, 
+            current_occupancy_ycf_yz, status_ycf_yz
+        ) VALUES (
+            #{building_ycf_yz}, #{room_number_ycf_yz}, #{capacity_ycf_yz},
+            #{current_occupancy_ycf_yz}, #{status_ycf_yz}
+        )
+    </insert>
+    
+    <update id="updateDorm_ycf_yz" parameterType="com.ycfyz.entity.Dorm_ycf_yz">
+        UPDATE dorm_ycf_yz
+        SET building_ycf_yz = #{building_ycf_yz},
+            room_number_ycf_yz = #{room_number_ycf_yz},
+            capacity_ycf_yz = #{capacity_ycf_yz},
+            current_occupancy_ycf_yz = #{current_occupancy_ycf_yz},
+            status_ycf_yz = #{status_ycf_yz}
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+    
+    <delete id="deleteDormById_ycf_yz">
+        DELETE FROM dorm_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </delete>
+
+    <select id="getScoreStats" resultType="java.util.Map">
+        SELECT 
+            d.id_ycf_yz as dorm_id_ycf_yz,
+            d.building_ycf_yz,
+            d.room_number_ycf_yz as room_ycf_yz,
+            COALESCE(AVG(cr.score_ycf_yz), 0) as score_ycf_yz
+        FROM dorm_ycf_yz d
+        LEFT JOIN cleaning_records_ycf_yz cr ON d.id_ycf_yz = cr.dorm_id_ycf_yz
+        GROUP BY d.id_ycf_yz, d.building_ycf_yz, d.room_number_ycf_yz
+    </select>
+</mapper> 

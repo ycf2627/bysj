@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.DormCheckMapper">
+    <resultMap id="DormCheckResultMap" type="com.ycfyz.dormitory.entity.DormCheck">
+        <id property="id_ycf_yz" column="id_ycf_yz"/>
+        <result property="studentId_ycf_yz" column="student_id_ycf_yz"/>
+        <result property="dormId_ycf_yz" column="dorm_id_ycf_yz"/>
+        <result property="checkTime_ycf_yz" column="check_time_ycf_yz"/>
+        <result property="status_ycf_yz" column="status_ycf_yz"/>
+    </resultMap>
+
+    <select id="findByStudentId" resultMap="DormCheckResultMap">
+        SELECT * FROM dorm_checks_ycf_yz WHERE student_id_ycf_yz = #{studentId}
+    </select>
+
+    <select id="findByDormId" resultMap="DormCheckResultMap">
+        SELECT * FROM dorm_checks_ycf_yz WHERE dorm_id_ycf_yz = #{dormId}
+    </select>
+
+    <insert id="insert" parameterType="com.ycfyz.dormitory.entity.DormCheck">
+        INSERT INTO dorm_checks_ycf_yz (student_id_ycf_yz, dorm_id_ycf_yz, check_time_ycf_yz, status_ycf_yz)
+        VALUES (#{studentId_ycf_yz}, #{dormId_ycf_yz}, #{checkTime_ycf_yz}, #{status_ycf_yz})
+    </insert>
+
+    <select id="getLateRateStats" resultType="java.util.Map">
+        SELECT 
+            d.id_ycf_yz as dorm_id_ycf_yz,
+            d.building_ycf_yz,
+            d.room_ycf_yz,
+            COUNT(DISTINCT s.student_id_ycf_yz) as total_students_ycf_yz,
+            COUNT(DISTINCT CASE WHEN dc.status_ycf_yz = 'late' THEN s.student_id_ycf_yz END) as late_students_ycf_yz,
+            ROUND(COUNT(DISTINCT CASE WHEN dc.status_ycf_yz = 'late' THEN s.student_id_ycf_yz END) * 1.0 / 
+                  NULLIF(COUNT(DISTINCT s.student_id_ycf_yz), 0), 2) as late_rate_ycf_yz
+        FROM dorms_ycf_yz d
+        LEFT JOIN students_ycf_yz s ON d.id_ycf_yz = s.dorm_id_ycf_yz
+        LEFT JOIN dorm_checks_ycf_yz dc ON s.student_id_ycf_yz = dc.student_id_ycf_yz
+        GROUP BY d.id_ycf_yz, d.building_ycf_yz, d.room_ycf_yz
+    </select>
+</mapper> 

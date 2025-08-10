@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycf.yz.dormitory.dao_ycf_yz.RepairMapperYcf_yz">
+    <select id="selectRepairsByPage_ycf_yz" resultType="com.ycf.yz.dormitory.entity_ycf_yz.RepairYcf_yz">
+        SELECT * FROM repairs_ycf_yz
+        ORDER BY created_at_ycf_yz DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+</mapper> 

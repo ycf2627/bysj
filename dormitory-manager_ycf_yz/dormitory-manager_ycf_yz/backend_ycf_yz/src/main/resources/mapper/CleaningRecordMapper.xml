@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.CleaningRecordMapper">
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.CleaningRecord">
+        <id column="id_ycf_yz" property="id_ycf_yz" />
+        <result column="student_id_ycf_yz" property="student_id_ycf_yz" />
+        <result column="dorm_id_ycf_yz" property="dorm_id_ycf_yz" />
+        <result column="cleaning_date_ycf_yz" property="cleaning_date_ycf_yz" />
+        <result column="image_path_ycf_yz" property="image_path_ycf_yz" />
+        <result column="score_ycf_yz" property="score_ycf_yz" />
+        <result column="comment_ycf_yz" property="comment_ycf_yz" />
+        <result column="created_at_ycf_yz" property="created_at_ycf_yz" />
+        <result column="updated_at_ycf_yz" property="updated_at_ycf_yz" />
+    </resultMap>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.CleaningRecord" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO cleaning_records_ycf_yz (
+            student_id_ycf_yz,
+            dorm_id_ycf_yz,
+            cleaning_date_ycf_yz,
+            image_path_ycf_yz,
+            score_ycf_yz,
+            comment_ycf_yz,
+            created_at_ycf_yz,
+            updated_at_ycf_yz
+        ) VALUES (
+            #{student_id_ycf_yz},
+            #{dorm_id_ycf_yz},
+            #{cleaning_date_ycf_yz},
+            #{image_path_ycf_yz},
+            #{score_ycf_yz},
+            #{comment_ycf_yz},
+            NOW(),
+            NOW()
+        )
+    </insert>
+
+    <!-- 添加获取所有记录的SQL -->
+    <select id="findAll_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM cleaning_records_ycf_yz 
+        ORDER BY cleaning_date_ycf_yz DESC, created_at_ycf_yz DESC
+    </select>
+
+    <select id="findByStudentId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM cleaning_records_ycf_yz 
+        WHERE student_id_ycf_yz = #{student_id_ycf_yz}
+        ORDER BY cleaning_date_ycf_yz DESC, created_at_ycf_yz DESC
+    </select>
+
+    <select id="findByDormId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM cleaning_records_ycf_yz 
+        WHERE dorm_id_ycf_yz = #{dorm_id_ycf_yz}
+        ORDER BY cleaning_date_ycf_yz DESC, created_at_ycf_yz DESC
+    </select>
+
+    <select id="existsByDormAndDate_ycf_yz" resultType="int">
+        SELECT COUNT(1) FROM cleaning_records_ycf_yz 
+        WHERE dorm_id_ycf_yz = #{dorm_id_ycf_yz} AND cleaning_date_ycf_yz = #{cleaning_date_ycf_yz}
+    </select>
+
+    <update id="updateScoreAndComment_ycf_yz" parameterType="com.ycfyz.dormitory.entity.CleaningRecord">
+        UPDATE cleaning_records_ycf_yz
+        SET score_ycf_yz = #{score_ycf_yz}, 
+            comment_ycf_yz = #{comment_ycf_yz}, 
+            updated_at_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <select id="findById_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM cleaning_records_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+
+    <update id="update_ycf_yz" parameterType="com.ycfyz.dormitory.entity.CleaningRecord">
+        UPDATE cleaning_records_ycf_yz
+        SET student_id_ycf_yz = #{student_id_ycf_yz},
+            dorm_id_ycf_yz = #{dorm_id_ycf_yz},
+            cleaning_date_ycf_yz = #{cleaning_date_ycf_yz},
+            image_path_ycf_yz = #{image_path_ycf_yz},
+            score_ycf_yz = #{score_ycf_yz},
+            comment_ycf_yz = #{comment_ycf_yz},
+            updated_at_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <select id="getCleanRateStats" resultType="java.util.Map">
+        SELECT 
+            d.id_ycf_yz as dorm_id_ycf_yz,
+            d.building_ycf_yz,
+            d.room_ycf_yz,
+            COUNT(DISTINCT s.id_ycf_yz) as total_students_ycf_yz,
+            COUNT(DISTINCT cr.id_ycf_yz) as clean_count_ycf_yz,
+            ROUND(COUNT(DISTINCT cr.id_ycf_yz) * 1.0 / 
+                  NULLIF(COUNT(DISTINCT s.id_ycf_yz), 0), 2) as clean_rate_ycf_yz
+        FROM dorms_ycf_yz d
+        LEFT JOIN students_ycf_yz s ON d.id_ycf_yz = s.dorm_id_ycf_yz
+        LEFT JOIN cleaning_records_ycf_yz cr ON d.id_ycf_yz = cr.dorm_id_ycf_yz
+        GROUP BY d.id_ycf_yz, d.building_ycf_yz, d.room_ycf_yz
+    </select>
+</mapper> 

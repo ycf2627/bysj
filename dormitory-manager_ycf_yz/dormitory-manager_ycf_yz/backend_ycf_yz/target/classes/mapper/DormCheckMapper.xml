@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.DormCheckMapper">
+    
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.DormCheck">
+        <id column="id_ycf_yz" property="id_ycf_yz"/>
+        <result column="student_id_ycf_yz" property="student_id_ycf_yz"/>
+        <result column="check_time_ycf_yz" property="check_time_ycf_yz"/>
+        <result column="latitude_ycf_yz" property="latitude_ycf_yz"/>
+        <result column="longitude_ycf_yz" property="longitude_ycf_yz"/>
+        <result column="location_ycf_yz" property="location_ycf_yz"/>
+    </resultMap>
+
+    <resultMap id="CheckinVOResultMap" type="com.ycfyz.dormitory.vo.DormCheckVO">
+        <id column="id_ycf_yz" property="id_ycf_yz"/>
+        <result column="student_name_ycf_yz" property="student_name_ycf_yz"/>
+        <result column="student_id_card_ycf_yz" property="student_id_card_ycf_yz"/>
+        <result column="dorm_room_ycf_yz" property="dorm_room_ycf_yz"/>
+        <result column="check_time_ycf_yz" property="check_time_ycf_yz"/>
+        <result column="location_ycf_yz" property="location_ycf_yz"/>
+        <result column="status_ycf_yz" property="status_ycf_yz"/>
+    </resultMap>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.DormCheck" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO dorm_checks_ycf_yz (
+            student_id_ycf_yz,
+            dorm_id_ycf_yz,
+            check_time_ycf_yz,
+            latitude_ycf_yz,
+            longitude_ycf_yz,
+            location_ycf_yz
+        ) VALUES (
+            #{student_id_ycf_yz},
+            #{dorm_id_ycf_yz},
+            #{check_time_ycf_yz},
+            #{latitude_ycf_yz},
+            #{longitude_ycf_yz},
+            #{location_ycf_yz}
+        )
+    </insert>
+
+    <select id="findByStudentId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM dorm_checks_ycf_yz 
+        WHERE student_id_ycf_yz = #{studentId_ycf_yz}
+        ORDER BY check_time_ycf_yz DESC
+    </select>
+
+    <select id="findByDormId_ycf_yz" resultMap="BaseResultMap">
+        SELECT dc.* FROM dorm_checks_ycf_yz dc
+        JOIN students_ycf_yz s ON dc.student_id_ycf_yz = s.student_id_ycf_yz
+        WHERE s.dorm_id_ycf_yz = #{dormId_ycf_yz}
+        ORDER BY dc.check_time_ycf_yz DESC
+    </select>
+
+    <select id="findAllCheckinVO_ycf_yz" resultMap="CheckinVOResultMap">
+        SELECT dc.id_ycf_yz, s.name_ycf_yz AS student_name_ycf_yz, s.student_id_ycf_yz AS student_id_card_ycf_yz,
+               d.room_ycf_yz AS dorm_room_ycf_yz, dc.check_time_ycf_yz, dc.location_ycf_yz, dc.status_ycf_yz
+        FROM dorm_checks_ycf_yz dc
+        LEFT JOIN students_ycf_yz s ON dc.student_id_ycf_yz = s.id_ycf_yz
+        LEFT JOIN dorms_ycf_yz d ON s.dorm_id_ycf_yz = d.id_ycf_yz
+        ORDER BY dc.check_time_ycf_yz DESC
+    </select>
+</mapper> 

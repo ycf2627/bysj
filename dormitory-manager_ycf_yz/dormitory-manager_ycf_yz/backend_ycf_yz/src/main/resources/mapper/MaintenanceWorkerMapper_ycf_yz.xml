@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.MaintenanceWorkerMapper">
+    <resultMap id="MaintenanceWorkerResultMap_ycf_yz" type="com.ycfyz.dormitory.entity.MaintenanceWorker">
+        <id property="id_ycf_yz" column="id_ycf_yz"/>
+        <result property="name_ycf_yz" column="name_ycf_yz"/>
+        <result property="phone_ycf_yz" column="phone_ycf_yz"/>
+        <result property="specialty_ycf_yz" column="specialty_ycf_yz"/>
+        <result property="password_ycf_yz" column="password_ycf_yz"/>
+    </resultMap>
+
+    <select id="findById_ycf_yz" resultMap="MaintenanceWorkerResultMap_ycf_yz">
+        SELECT * FROM maintenance_workers_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+
+    <select id="findAll_ycf_yz" resultMap="MaintenanceWorkerResultMap_ycf_yz">
+        SELECT * FROM maintenance_workers_ycf_yz
+    </select>
+
+    <select id="findByPhoneAndPassword_ycf_yz" resultMap="MaintenanceWorkerResultMap_ycf_yz">
+        SELECT * FROM maintenance_workers_ycf_yz WHERE phone_ycf_yz = #{phone_ycf_yz} AND password_ycf_yz = #{password_ycf_yz}
+    </select>
+
+    <select id="findByPhone_ycf_yz" resultMap="MaintenanceWorkerResultMap_ycf_yz">
+        SELECT * FROM maintenance_workers_ycf_yz WHERE phone_ycf_yz = #{phone_ycf_yz}
+    </select>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.MaintenanceWorker" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO maintenance_workers_ycf_yz (name_ycf_yz, phone_ycf_yz, specialty_ycf_yz, password_ycf_yz)
+        VALUES (#{name_ycf_yz}, #{phone_ycf_yz}, #{specialty_ycf_yz}, #{password_ycf_yz})
+    </insert>
+
+    <update id="update_ycf_yz" parameterType="com.ycfyz.dormitory.entity.MaintenanceWorker">
+        UPDATE maintenance_workers_ycf_yz
+        SET name_ycf_yz = #{name_ycf_yz},
+            phone_ycf_yz = #{phone_ycf_yz},
+            specialty_ycf_yz = #{specialty_ycf_yz},
+            password_ycf_yz = #{password_ycf_yz}
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <delete id="deleteById_ycf_yz">
+        DELETE FROM maintenance_workers_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </delete>
+</mapper> 

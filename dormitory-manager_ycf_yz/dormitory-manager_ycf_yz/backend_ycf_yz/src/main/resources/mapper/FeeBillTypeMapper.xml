@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.FeeBillTypeMapper">
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.FeeBillType">
+        <id column="id_ycf_yz" property="id_ycf_yz" />
+        <result column="name_ycf_yz" property="name_ycf_yz" />
+    </resultMap>
+
+    <select id="findAll_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM fee_bill_types_ycf_yz ORDER BY id_ycf_yz
+    </select>
+
+    <select id="findById_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM fee_bill_types_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.FeeBillType">
+        INSERT INTO fee_bill_types_ycf_yz (name_ycf_yz)
+        VALUES (#{name_ycf_yz})
+    </insert>
+
+    <update id="update_ycf_yz" parameterType="com.ycfyz.dormitory.entity.FeeBillType">
+        UPDATE fee_bill_types_ycf_yz
+        SET name_ycf_yz = #{name_ycf_yz}
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <delete id="deleteById_ycf_yz">
+        DELETE FROM fee_bill_types_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </delete>
+</mapper> 

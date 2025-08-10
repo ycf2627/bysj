@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.mapper.OperationLogMapper">
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.OperationLog">
+        <id property="id_ycf_yz" column="id_ycf_yz" />
+        <result property="operator_id_ycf_yz" column="operator_id_ycf_yz" />
+        <result property="operation_type_ycf_yz" column="operation_type_ycf_yz" />
+        <result property="operation_content_ycf_yz" column="operation_content_ycf_ycf_yz" />
+        <result property="ip_address_ycf_yz" column="ip_address_ycf_yz" />
+        <result property="created_at_ycf_yz" column="created_at_ycf_yz" />
+    </resultMap>
+    <select id="getAll_ycf_yz" resultType="com.ycfyz.dormitory.entity.OperationLog">
+        SELECT * FROM operation_logs_ycf_yz ORDER BY created_at_ycf_yz DESC
+    </select>
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.OperationLog">
+        INSERT INTO operation_logs_ycf_yz (
+            operator_id_ycf_yz, operation_type_ycf_yz, operation_content_ycf_yz, ip_address_ycf_yz, created_at_ycf_yz
+        ) VALUES (
+            #{operator_id_ycf_yz}, #{operation_type_ycf_yz}, #{operation_content_ycf_yz}, #{ip_address_ycf_yz}, #{created_at_ycf_yz}
+        )
+    </insert>
+</mapper> 

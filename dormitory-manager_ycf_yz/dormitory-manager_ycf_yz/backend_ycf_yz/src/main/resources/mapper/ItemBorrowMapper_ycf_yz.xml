@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.mapper.ItemBorrowMapper_ycf_yz">
+    <insert id="insert" parameterType="com.ycfyz.dormitory.entity.ItemBorrow_ycf_yz" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO item_borrow_ycf_yz (item_id_ycf_yz, student_id_ycf_yz, status_ycf_yz, borrow_time_ycf_yz, create_time_ycf_yz, update_time_ycf_yz)
+        VALUES (#{item_id_ycf_yz}, #{student_id_ycf_yz}, 'borrowed', NOW(), NOW(), NOW())
+    </insert>
+
+    <select id="selectByStudentId" resultType="com.ycfyz.dormitory.entity.ItemBorrow_ycf_yz">
+        SELECT b.*, i.name_ycf_yz 
+        FROM item_borrow_ycf_yz b
+        LEFT JOIN item_ycf_yz i ON b.item_id_ycf_yz = i.id_ycf_yz
+        WHERE b.student_id_ycf_yz = #{student_id_ycf_yz}
+        ORDER BY b.create_time_ycf_yz DESC
+    </select>
+
+    <select id="selectById" resultType="com.ycfyz.dormitory.entity.ItemBorrow_ycf_yz">
+        SELECT * FROM item_borrow_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE item_borrow_ycf_yz 
+        SET status_ycf_yz = #{status_ycf_yz}, 
+            return_time_ycf_yz = #{return_time_ycf_yz},
+            update_time_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+</mapper> 

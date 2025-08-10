@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.StudentMapper">
+    
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.Student">
+        <id column="id_ycf_yz" property="id_ycf_yz"/>
+        <result column="student_id_ycf_yz" property="student_id_ycf_yz"/>
+        <result column="name_ycf_yz" property="name_ycf_yz"/>
+        <result column="gender_ycf_yz" property="gender_ycf_yz"/>
+        <result column="phone_ycf_yz" property="phone_ycf_yz"/>
+        <result column="email_ycf_yz" property="email_ycf_yz"/>
+        <result column="college_ycf_yz" property="college_ycf_yz"/>
+        <result column="major_ycf_yz" property="major_ycf_yz"/>
+        <result column="grade_ycf_yz" property="grade_ycf_yz"/>
+        <result column="dorm_id_ycf_yz" property="dorm_id_ycf_yz"/>
+        <result column="status_ycf_yz" property="status_ycf_yz"/>
+        <result column="create_time_ycf_yz" property="create_time_ycf_yz"/>
+        <result column="update_time_ycf_yz" property="update_time_ycf_yz"/>
+        <result column="class_ycf_yz" property="class_ycf_yz"/>
+        <result column="avatar_ycf_yz" property="avatar_ycf_yz"/>
+    </resultMap>
+
+    <select id="findById_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM students_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+
+    <select id="findByStudentId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM students_ycf_yz WHERE student_id_ycf_yz = #{student_id_ycf_yz}
+    </select>
+
+    <select id="findAll_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM students_ycf_yz
+    </select>
+
+    <select id="findByDormId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM students_ycf_yz WHERE dorm_id_ycf_yz = #{dorm_id_ycf_yz}
+    </select>
+
+    <select id="findByCollege_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM students_ycf_yz WHERE college_ycf_yz = #{college_ycf_yz}
+    </select>
+
+    <select id="findByMajor_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM students_ycf_yz WHERE major_ycf_yz = #{major_ycf_yz}
+    </select>
+
+    <select id="findByGrade_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM students_ycf_yz WHERE grade_ycf_yz = #{grade_ycf_yz}
+    </select>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.Student" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO students_ycf_yz (
+            student_id_ycf_yz, name_ycf_yz, class_ycf_yz, password_ycf_yz, gender_ycf_yz,
+            phone_ycf_yz, email_ycf_yz, college_ycf_yz,
+            major_ycf_yz, grade_ycf_yz, dorm_id_ycf_yz,
+            status_ycf_yz, create_time_ycf_yz, update_time_ycf_yz
+        ) VALUES (
+            #{student_id_ycf_yz}, #{name_ycf_yz}, #{class_ycf_yz}, #{password_ycf_yz}, #{gender_ycf_yz},
+            #{phone_ycf_yz}, #{email_ycf_yz}, #{college_ycf_yz},
+            #{major_ycf_yz}, #{grade_ycf_yz}, #{dorm_id_ycf_yz},
+            #{status_ycf_yz}, NOW(), NOW()
+        )
+    </insert>
+
+    <update id="update_ycf_yz" parameterType="com.ycfyz.dormitory.entity.Student">
+        UPDATE students_ycf_yz
+        SET student_id_ycf_yz = #{student_id_ycf_yz},
+            name_ycf_yz = #{name_ycf_yz},
+            class_ycf_yz = #{class_ycf_yz},
+            gender_ycf_yz = #{gender_ycf_yz},
+            phone_ycf_yz = #{phone_ycf_yz},
+            email_ycf_yz = #{email_ycf_yz},
+            college_ycf_yz = #{college_ycf_yz},
+            major_ycf_yz = #{major_ycf_yz},
+            grade_ycf_yz = #{grade_ycf_yz},
+            dorm_id_ycf_yz = #{dorm_id_ycf_yz},
+            status_ycf_yz = #{status_ycf_yz},
+            avatar_ycf_yz = #{avatar_ycf_yz},
+            update_time_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <delete id="deleteById_ycf_yz">
+        DELETE FROM students_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </delete>
+
+    <update id="updateStatus_ycf_yz">
+        UPDATE students_ycf_yz
+        SET status_ycf_yz = #{status_ycf_yz},
+            update_time_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <update id="updateDormId_ycf_yz">
+        UPDATE students_ycf_yz
+        SET dorm_id_ycf_yz = #{dorm_id_ycf_yz},
+            update_time_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+</mapper> 

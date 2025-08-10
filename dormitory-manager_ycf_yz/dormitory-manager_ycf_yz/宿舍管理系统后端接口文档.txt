@@ -1,0 +1,861 @@
+# 宿舍管理系统后端接口文档
+
+## 1. 学生信息相关
+
+### 1.1 查询学生主键信息（通过学号）
+- 请求方式：GET
+- 请求路径：/api/students/studentId/{student_id_ycf_yz}
+- 路径参数：
+  - student_id_ycf_yz：学号（字符串）
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": {
+    "id_ycf_yz": 2,
+    "student_id_ycf_yz": "20230002",
+    "name_ycf_yz": "张三",
+    "dorm_id_ycf_yz": 2,
+    "class_ycf_yz": "计算机2班",
+    "phone_ycf_yz": "13800138000",
+    "gender_ycf_yz": "男",
+    "email_ycf_yz": "zhangsan@example.com",
+    "status_ycf_yz": "active",
+    "created_at_ycf_yz": "2024-03-15T10:00:00"
+  }
+}
+```
+
+### 1.2 学生登录
+- 请求方式：POST
+- 请求路径：/api/students/login
+- 请求体参数（JSON）：
+```json
+{
+  "student_id_ycf_yz": "20230002",
+  "password_ycf_yz": "123456"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": {
+    "id_ycf_yz": 2,
+    "student_id_ycf_yz": "20230002",
+    "name_ycf_yz": "张三",
+    "dorm_id_ycf_yz": 2
+  }
+}
+```
+
+### 1.3 修改学生个人信息
+- 请求方式：PUT
+- 请求路径：/api/students/{id_ycf_yz}
+- 路径参数：
+  - id_ycf_yz：学生主键ID
+- 请求体参数（JSON）：
+```json
+{
+  "phone_ycf_yz": "13800138000",
+  "email_ycf_yz": "zhangsan@example.com"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+## 2. 调宿申请相关
+
+### 2.1 提交调宿申请
+- 请求方式：POST
+- 请求路径：/api/dorm_swap_applications_ycf_yz
+- 请求体参数（JSON）：
+```json
+{
+  "student_id_ycf_yz": 2,
+  "current_dorm_id_ycf_yz": 2,
+  "target_dorm_id_ycf_yz": 1,
+  "reason_ycf_yz": "想和朋友换宿舍"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+### 2.2 查询某学生的调宿申请历史
+- 请求方式：GET
+- 请求路径：/api/dorm_swap_applications_ycf_yz/student/{student_id_ycf_yz}
+- 路径参数：
+  - student_id_ycf_yz：学生主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 4,
+      "student_id_ycf_yz": 2,
+      "current_dorm_id_ycf_yz": 2,
+      "target_dorm_id_ycf_yz": 1,
+      "reason_ycf_yz": "想和朋友换宿舍",
+      "status_ycf_yz": "pending",
+      "created_at_ycf_yz": "2024-03-15T11:33:51",
+      "updated_at_ycf_yz": "2024-03-15T11:33:51"
+    }
+  ]
+}
+```
+
+### 2.3 查询所有调宿申请（管理员用）
+- 请求方式：GET
+- 请求路径：/api/dorm_swap_applications_ycf_yz
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 4,
+      "student_id_ycf_yz": 2,
+      "current_dorm_id_ycf_yz": 2,
+      "target_dorm_id_ycf_yz": 1,
+      "reason_ycf_yz": "想和朋友换宿舍",
+      "status_ycf_yz": "pending",
+      "created_at_ycf_yz": "2024-03-15T11:33:51",
+      "updated_at_ycf_yz": "2024-03-15T11:33:51"
+    }
+  ]
+}
+```
+
+### 2.4 审核/修改调宿申请状态（管理员用）
+- 请求方式：PUT
+- 请求路径：/api/dorm_swap_applications_ycf_yz/{id_ycf_yz}/status
+- 路径参数：
+  - id_ycf_yz：调宿申请主键ID
+- 请求参数（Query）：
+  - status_ycf_yz：pending/approved/rejected
+  - comment_ycf_yz：备注（可选）
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+## 3. 宿舍信息相关
+
+### 3.1 查询所有宿舍
+- 请求方式：GET
+- 请求路径：/api/dorms
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "building_ycf_yz": "A",
+      "room_ycf_yz": "101",
+      "capacity_ycf_yz": 4,
+      "floor_ycf_yz": 1,
+      "type_ycf_yz": "标准间",
+      "status_ycf_yz": "available"
+    }
+  ]
+}
+```
+
+### 3.2 查询单个宿舍
+- 请求方式：GET
+- 请求路径：/api/dorms/{dorm_id_ycf_yz}
+- 路径参数：
+  - dorm_id_ycf_yz：宿舍主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": {
+    "id_ycf_yz": 1,
+    "building_ycf_yz": "A",
+    "room_ycf_yz": "101",
+    "capacity_ycf_yz": 4,
+    "floor_ycf_yz": 1,
+    "type_ycf_yz": "标准间",
+    "status_ycf_yz": "available"
+  }
+}
+```
+
+### 3.3 查询宿舍学生列表
+- 请求方式：GET
+- 请求路径：/api/dorms/{dorm_id_ycf_yz}/students
+- 路径参数：
+  - dorm_id_ycf_yz：宿舍主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 2,
+      "student_id_ycf_yz": "20230002",
+      "name_ycf_yz": "张三",
+      "class_ycf_yz": "计算机2班"
+    }
+  ]
+}
+```
+
+### 3.4 查询宿舍人数统计
+- 请求方式：GET
+- 请求路径：/api/dorms/statistics
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "dorm_id_ycf_yz": 1,
+      "building_ycf_yz": "A",
+      "room_ycf_yz": "101",
+      "capacity_ycf_yz": 4,
+      "floor_ycf_yz": 1,
+      "type_ycf_yz": "标准间",
+      "status_ycf_yz": "available",
+      "occupied_ycf_yz": 3
+    }
+  ]
+}
+```
+
+### 3.5 查询所有楼宇
+- 请求方式：GET
+- 请求路径：/api/buildings_ycf_yz
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": ["A", "B", "C"]
+}
+```
+
+### 3.6 创建楼宇
+- 请求方式：POST
+- 请求路径：/api/buildings_ycf_yz
+- 请求参数：
+  - building_ycf_yz：楼宇名称（字符串，必填，作为新宿舍的building_ycf_yz字段）
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+## 4. 退宿申请相关
+
+### 4.1 提交退宿申请
+- 请求方式：POST
+- 请求路径：/api/dorm_quit_applications_ycf_yz
+- 请求体参数（JSON）：
+```json
+{
+  "student_id_ycf_yz": 2,
+  "dorm_id_ycf_yz": 2,
+  "reason_ycf_yz": "毕业退宿"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+### 4.2 查询某学生的退宿申请历史
+- 请求方式：GET
+- 请求路径：/api/dorm_quit_applications_ycf_yz/student/{student_id_ycf_yz}
+- 路径参数：
+  - student_id_ycf_yz：学生主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "student_id_ycf_yz": 2,
+      "dorm_id_ycf_yz": 2,
+      "reason_ycf_yz": "毕业退宿",
+      "status_ycf_yz": "pending",
+      "create_time_ycf_yz": "2024-03-15 11:33:51"
+    }
+  ]
+}
+```
+
+### 4.3 审核/修改退宿申请状态（管理员用）
+- 请求方式：PUT
+- 请求路径：/api/dorm_quit_applications_ycf_yz/{id_ycf_yz}/status
+- 路径参数：
+  - id_ycf_yz：退宿申请主键ID
+- 请求参数（Query）：
+  - status_ycf_yz：pending/approved/rejected
+  - comment_ycf_yz：备注（可选）
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+## 5. 卫生检查相关
+
+### 5.1 提交卫生检查记录
+- 请求方式：POST
+- 请求路径：/api/cleaning_records_ycf_yz
+- 请求体参数（JSON）：
+```json
+{
+  "dorm_id_ycf_yz": 2,
+  "score_ycf_yz": 95,
+  "cleaning_date_ycf_yz": "2024-03-15",
+  "image_path_ycf_yz": "uploads/cleaning/20240315_101.jpg"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+### 5.2 查询某宿舍卫生评分历史
+- 请求方式：GET
+- 请求路径：/api/cleaning_records_ycf_yz/dorm/{dorm_id_ycf_yz}
+- 路径参数：
+  - dorm_id_ycf_yz：宿舍主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "dorm_id_ycf_yz": 2,
+      "score_ycf_yz": 95,
+      "cleaning_date_ycf_yz": "2024-03-15",
+      "image_path_ycf_yz": "uploads/cleaning/20240315_101.jpg"
+    }
+  ]
+}
+```
+
+## 6. 物品借用相关
+
+### 6.1 借用物品
+- 请求方式：POST
+- 请求路径：/api/item_borrow_ycf_yz
+- 请求体参数（JSON）：
+```json
+{
+  "item_id_ycf_yz": 3,
+  "student_id_ycf_yz": 2
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+### 6.2 归还物品
+- 请求方式：PUT
+- 请求路径：/api/item_borrow_ycf_yz/{id_ycf_yz}/return
+- 路径参数：
+  - id_ycf_yz：借用记录主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+### 6.3 查询学生物品借用历史
+- 请求方式：GET
+- 请求路径：/api/item_borrow_ycf_yz/student/{student_id_ycf_yz}
+- 路径参数：
+  - student_id_ycf_yz：学生主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "item_id_ycf_yz": 3,
+      "student_id_ycf_yz": 2,
+      "borrow_time_ycf_yz": "2024-03-15 10:00:00",
+      "return_time_ycf_yz": null,
+      "status_ycf_yz": "borrowed"
+    }
+  ]
+}
+```
+
+## 7. 公告相关
+
+### 7.1 发布公告（管理员用）
+- 请求方式：POST
+- 请求路径：/api/dorm_notices_ycf_yz
+- 请求体参数（JSON）：
+```json
+{
+  "title_ycf_yz": "停水通知",
+  "content_ycf_yz": "明天上午8点至12点停水",
+  "type_ycf_yz": "notice",
+  "target_type_ycf_yz": "all",
+  "publish_by_ycf_yz": 1
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+### 7.2 查询所有公告
+- 请求方式：GET
+- 请求路径：/api/dorm_notices_ycf_yz
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "title_ycf_yz": "停水通知",
+      "content_ycf_yz": "明天上午8点至12点停水",
+      "type_ycf_yz": "notice",
+      "target_type_ycf_yz": "all",
+      "status_ycf_yz": "active",
+      "created_at_ycf_yz": "2024-03-15 09:00:00",
+      "updated_at_ycf_yz": "2024-03-15 09:00:00"
+    }
+  ]
+}
+```
+
+### 7.3 标记公告已读
+- 请求方式：POST
+- 请求路径：/api/dorm_notices_ycf_yz/{notice_id_ycf_yz}/read
+- 路径参数：
+  - notice_id_ycf_yz：公告主键ID
+- 请求体参数（JSON）：
+```json
+{
+  "student_id_ycf_yz": 2
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+## 8. 管理员相关
+
+### 8.1 管理员登录
+- 请求方式：POST
+- 请求路径：/api/admins/login
+- 请求体参数（JSON）：
+```json
+{
+  "username_ycf_yz": "admin",
+  "password_ycf_yz": "123456"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": {
+    "id_ycf_yz": 1,
+    "username_ycf_yz": "admin",
+    "role_ycf_yz": "admin"
+  }
+}
+```
+
+### 8.2 创建管理员账号（超级管理员用）
+- 请求方式：POST
+- 请求路径：/api/admins
+- 请求体参数（JSON）：
+```json
+{
+  "username_ycf_yz": "admin2",
+  "password_ycf_yz": "123456",
+  "role_ycf_yz": "admin"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+## 9. 通用说明
+
+1. 所有接口返回的 code=200 表示成功，其他为失败。
+2. 所有时间字段格式为 yyyy-MM-ddTHH:mm:ss 或 yyyy-MM-dd HH:mm:ss。
+3. 所有主键ID均为 int 类型。
+4. 所有接口都需要进行权限验证（除了登录接口）。
+5. 文件上传接口统一使用 multipart/form-data 格式。
+6. 所有接口的响应格式统一为：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": 实际数据,
+  "message_ycf_yz": "操作成功" // 可选
+}
+```
+
+## 10. 归宿登记相关
+
+### 10.1 提交归宿登记
+- 请求方式：POST
+- 请求路径：/api/dorm_checks_ycf_yz
+- 请求体参数（JSON）：
+| 字段名              | 类型     | 说明         |
+|---------------------|----------|--------------|
+| student_id_ycf_yz   | int      | 学生主键ID   |
+| check_time_ycf_yz   | datetime | 登记时间（可选，默认当前时间）|
+| latitude_ycf_yz     | double   | 纬度（可选） |
+| longitude_ycf_yz    | double   | 经度（可选） |
+| status_ycf_yz       | string   | 状态（normal/late）|
+| dorm_id_ycf_yz      | int      | 宿舍ID       |
+
+示例：
+```json
+{
+  "student_id_ycf_yz": 2,
+  "check_time_ycf_yz": "2024-06-01 22:30:00",
+  "latitude_ycf_yz": 39.9,
+  "longitude_ycf_yz": 116.4,
+  "status_ycf_yz": "late",
+  "dorm_id_ycf_yz": 1
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+### 10.2 查询个人归宿登记历史
+- 请求方式：GET
+- 请求路径：/api/dorm_checks_ycf_yz/student/{student_id_ycf_yz}
+- 路径参数：
+  - student_id_ycf_yz：学生主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "student_id_ycf_yz": 2,
+      "check_time_ycf_yz": "2024-06-01 22:30:00",
+      "status_ycf_yz": "late",
+      "latitude_ycf_yz": 39.9,
+      "longitude_ycf_yz": 116.4,
+      "dorm_id_ycf_yz": 1
+    }
+  ]
+}
+```
+
+### 10.3 晚归统计
+- 请求方式：GET
+- 请求路径：/api/dorm_checks_ycf_yz/statistics
+- 查询参数（可选）：dorm_id_ycf_yz, date
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "student_id_ycf_yz": 2,
+      "name_ycf_yz": "张三",
+      "late_count_ycf_yz": 3
+    }
+  ]
+}
+```
+
+## 11. 保洁/维修工管理相关
+
+### 11.1 新增保洁/维修工
+- 请求方式：POST
+- 请求路径：/api/maintenance_workers_ycf_yz
+- 请求体参数（JSON）：
+```json
+{
+  "name_ycf_yz": "张师傅",
+  "phone_ycf_yz": "13800138000",
+  "specialty_ycf_yz": "水电"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+### 11.2 查询所有保洁/维修工
+- 请求方式：GET
+- 请求路径：/api/maintenance_workers_ycf_yz
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "name_ycf_yz": "张师傅",
+      "phone_ycf_yz": "13800138000",
+      "specialty_ycf_yz": "水电"
+    }
+  ]
+}
+```
+
+### 11.3 编辑保洁/维修工
+- 请求方式：PUT
+- 请求路径：/api/maintenance_workers_ycf_yz
+- 请求体参数（JSON）：
+```json
+{
+  "id_ycf_yz": 1,
+  "name_ycf_yz": "李师傅",
+  "phone_ycf_yz": "13800138001",
+  "specialty_ycf_yz": "空调"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+### 11.4 删除保洁/维修工
+- 请求方式：DELETE
+- 请求路径：/api/maintenance_workers_ycf_yz/{id_ycf_yz}
+- 路径参数：
+  - id_ycf_yz：保洁/维修工主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+## 12. 卫生排班相关
+
+### 12.1 认领任务
+- 请求方式：POST
+- 请求路径：/api/sanitation_tasks_ycf_yz/claim
+- 请求体参数（JSON）：
+```json
+{
+  "student_id_ycf_yz": "20230001",
+  "dorm_id_ycf_yz": 1
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "msg_ycf_yz": "认领成功"
+}
+```
+
+### 12.2 完成登记
+- 请求方式：POST
+- 请求路径：/api/sanitation_tasks_ycf_yz/register
+- 请求体参数（JSON）：
+```json
+{
+  "id_ycf_yz": 1,
+  "student_id_ycf_yz": "20230001",
+  "remark_ycf_yz": "已完成",
+  "image_path_ycf_yz": "uploads/sanitation/20240601_01.jpg"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "msg_ycf_yz": "登记成功"
+}
+```
+
+### 12.3 查询当前任务
+- 请求方式：GET
+- 请求路径：/api/sanitation_tasks_ycf_yz/current/{student_id_ycf_yz}
+- 路径参数：
+  - student_id_ycf_yz：学生主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": {
+    "id_ycf_yz": 1,
+    "student_id_ycf_yz": "20230001",
+    "dorm_id_ycf_yz": 1,
+    "week_ycf_yz": 23,
+    "remark_ycf_yz": "已完成",
+    "status_ycf_yz": "finished"
+  }
+}
+```
+
+### 12.4 查询宿舍历史任务
+- 请求方式：GET
+- 请求路径：/api/sanitation_tasks_ycf_yz/dorm/{dorm_id_ycf_yz}
+- 路径参数：
+  - dorm_id_ycf_yz：宿舍主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "student_id_ycf_yz": "20230001",
+      "dorm_id_ycf_yz": 1,
+      "week_ycf_yz": 23,
+      "remark_ycf_yz": "已完成",
+      "status_ycf_yz": "finished"
+    }
+  ]
+}
+```
+
+## 13. 费用分摊/缴费相关
+
+### 13.1 新增费用分摊
+- 请求方式：POST
+- 请求路径：/api/fee_shares_ycf_yz
+- 请求体参数（JSON）：
+```json
+{
+  "dorm_id_ycf_yz": 1,
+  "fee_type_ycf_yz": "水费",
+  "amount_ycf_yz": 100.0,
+  "share_date_ycf_yz": "2024-06-01"
+}
+```
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": true
+}
+```
+
+### 13.2 查询宿舍费用分摊
+- 请求方式：GET
+- 请求路径：/api/fee_shares_ycf_yz/dorm/{dorm_id_ycf_yz}
+- 路径参数：
+  - dorm_id_ycf_yz：宿舍主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "dorm_id_ycf_yz": 1,
+      "fee_type_ycf_yz": "水费",
+      "amount_ycf_yz": 100.0,
+      "share_date_ycf_yz": "2024-06-01",
+      "status_ycf_yz": "unpaid"
+    }
+  ]
+}
+```
+
+### 13.3 查询学生费用分摊
+- 请求方式：GET
+- 请求路径：/api/fee_shares_ycf_yz/student/{student_id_ycf_yz}
+- 路径参数：
+  - student_id_ycf_yz：学生主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "dorm_id_ycf_yz": 1,
+      "fee_type_ycf_yz": "水费",
+      "amount_ycf_yz": 100.0,
+      "share_date_ycf_yz": "2024-06-01",
+      "status_ycf_yz": "unpaid"
+    }
+  ]
+}
+```
+
+### 13.4 查询宿舍账单
+- 请求方式：GET
+- 请求路径：/api/fee_bills_ycf_yz/dorm/{dorm_id_ycf_yz}
+- 路径参数：
+  - dorm_id_ycf_yz：宿舍主键ID
+- 返回格式：
+```json
+{
+  "code": 200,
+  "data_ycf_yz": [
+    {
+      "id_ycf_yz": 1,
+      "dorm_id_ycf_yz": 1,
+      "type_ycf_yz": "水费",
+      "amount_ycf_yz": 100.0,
+      "period_ycf_yz": "2024-06",
+      "create_time_ycf_yz": "2024-06-01 10:00:00"
+    }
+  ]
+}
+```

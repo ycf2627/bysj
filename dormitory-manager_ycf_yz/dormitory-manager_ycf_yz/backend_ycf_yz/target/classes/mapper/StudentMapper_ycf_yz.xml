@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dao.StudentMapper_ycf_yz">
+    <resultMap id="StudentResultMap_ycf_yz" type="com.ycfyz.dormitory.entity.Student">
+        <id property="id_ycf_yz" column="id_ycf_yz"/>
+        <result property="student_id_ycf_yz" column="student_id_ycf_yz"/>
+        <result property="name_ycf_yz" column="name_ycf_yz"/>
+        <result property="class_ycf_yz" column="class_ycf_yz"/>
+        <result property="phone_ycf_yz" column="phone_ycf_yz"/>
+        <result property="password_ycf_yz" column="password_ycf_yz"/>
+        <result property="dorm_id_ycf_yz" column="dorm_id_ycf_yz"/>
+        <result property="gender_ycf_yz" column="gender_ycf_yz"/>
+        <result property="email_ycf_yz" column="email_ycf_yz"/>
+        <result property="status_ycf_yz" column="status_ycf_yz"/>
+        <result property="created_at_ycf_yz" column="created_at_ycf_yz"/>
+    </resultMap>
+
+    <select id="selectById_ycf_yz" resultMap="StudentResultMap_ycf_yz">
+        SELECT * FROM students_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+
+    <select id="findAll_ycf_yz" resultMap="StudentResultMap_ycf_yz">
+        SELECT * FROM students_ycf_yz
+    </select>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.Student">
+        INSERT INTO students_ycf_yz (student_id_ycf_yz, name_ycf_yz, class_ycf_yz, password_ycf_yz, phone_ycf_yz, dorm_id_ycf_yz, gender_ycf_yz, email_ycf_yz, status_ycf_yz, created_at_ycf_yz)
+        VALUES (#{student_id_ycf_yz}, #{name_ycf_yz}, #{class_ycf_yz}, #{password_ycf_yz}, #{phone_ycf_yz}, #{dorm_id_ycf_yz}, #{gender_ycf_yz}, #{email_ycf_yz}, #{status_ycf_yz}, #{created_at_ycf_yz})
+    </insert>
+
+    <update id="update_ycf_yz" parameterType="com.ycfyz.dormitory.entity.Student">
+        UPDATE students_ycf_yz
+        SET student_id_ycf_yz = #{student_id_ycf_yz},
+            name_ycf_yz = #{name_ycf_yz},
+            class_ycf_yz = #{class_ycf_yz},
+            phone_ycf_yz = #{phone_ycf_yz},
+            password_ycf_yz = #{password_ycf_yz},
+            dorm_id_ycf_yz = #{dorm_id_ycf_yz},
+            gender_ycf_yz = #{gender_ycf_yz},
+            email_ycf_yz = #{email_ycf_yz},
+            status_ycf_yz = #{status_ycf_yz}
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <delete id="deleteById_ycf_yz" parameterType="int">
+        DELETE FROM students_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </delete>
+</mapper> 

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.FeePaymentMapper">
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.FeePayment">
+        <id column="id_ycf_yz" property="id_ycf_yz" />
+        <result column="bill_id_ycf_yz" property="bill_id_ycf_yz" />
+        <result column="student_id_ycf_yz" property="student_id_ycf_yz" />
+        <result column="name_ycf_yz" property="name_ycf_yz" />
+        <result column="amount_ycf_yz" property="amount_ycf_yz" />
+        <result column="status_ycf_yz" property="status_ycf_yz" />
+        <result column="pay_time_ycf_yz" property="pay_time_ycf_yz" />
+        <result column="type_ycf_yz" property="type_ycf_yz" />
+        <result column="period_ycf_yz" property="period_ycf_yz" />
+    </resultMap>
+
+    <select id="findByDormId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM fee_payments_ycf_yz WHERE bill_id_ycf_yz IN (
+            SELECT id_ycf_yz FROM fee_bills_ycf_yz WHERE dorm_id_ycf_yz = #{dorm_id_ycf_yz}
+        ) ORDER BY bill_id_ycf_yz DESC
+    </select>
+
+    <select id="findByStudentId_ycf_yz" resultMap="BaseResultMap">
+        SELECT p.*, b.type_ycf_yz, b.period_ycf_yz
+        FROM fee_payments_ycf_yz p
+        LEFT JOIN fee_bills_ycf_yz b ON p.bill_id_ycf_yz = b.id_ycf_yz
+        WHERE p.student_id_ycf_yz = #{student_id_ycf_yz}
+        ORDER BY p.pay_time_ycf_yz DESC
+    </select>
+
+    <update id="payFee_ycf_yz">
+        UPDATE fee_payments_ycf_yz
+        SET status_ycf_yz = 'paid', pay_time_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <update id="payAll_ycf_yz">
+        UPDATE fee_payments_ycf_yz
+        SET status_ycf_yz = 'paid', pay_time_ycf_yz = NOW()
+        WHERE bill_id_ycf_yz = #{billId} AND student_id_ycf_yz = #{payerId}
+    </update>
+
+    <select id="findByBillId_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM fee_payments_ycf_yz WHERE bill_id_ycf_yz = #{bill_id_ycf_yz}
+    </select>
+
+    <delete id="deleteByBillId_ycf_yz">
+        DELETE FROM fee_payments_ycf_yz WHERE bill_id_ycf_yz = #{bill_id_ycf_yz}
+    </delete>
+
+    <insert id="save_ycf_yz" parameterType="com.ycfyz.dormitory.entity.FeePayment">
+        INSERT INTO fee_payments_ycf_yz
+        (bill_id_ycf_yz, student_id_ycf_yz, name_ycf_yz, amount_ycf_yz, status_ycf_yz, pay_time_ycf_yz)
+        VALUES
+        (#{bill_id_ycf_yz}, #{student_id_ycf_yz}, #{name_ycf_yz}, #{amount_ycf_yz}, #{status_ycf_yz}, #{pay_time_ycf_yz})
+    </insert>
+
+    <select id="findById_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM fee_payments_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+</mapper> 

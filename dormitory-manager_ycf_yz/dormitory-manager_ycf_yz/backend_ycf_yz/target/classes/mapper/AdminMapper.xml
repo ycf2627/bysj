@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ycfyz.dormitory.dao.AdminMapper">
+    
+    <resultMap id="BaseResultMap" type="com.ycfyz.dormitory.entity.Admin">
+        <id column="id_ycf_yz" property="id_ycf_yz"/>
+        <result column="username_ycf_yz" property="username_ycf_yz"/>
+        <result column="password_ycf_yz" property="password_ycf_yz"/>
+        <result column="name_ycf_yz" property="name_ycf_yz"/>
+        <result column="phone_ycf_yz" property="phone_ycf_yz"/>
+        <result column="email_ycf_yz" property="email_ycf_yz"/>
+        <result column="role_ycf_yz" property="role_ycf_yz"/>
+        <result column="status_ycf_yz" property="status_ycf_yz"/>
+        <result column="create_time_ycf_yz" property="createTime_ycf_yz"/>
+        <result column="update_time_ycf_yz" property="updateTime_ycf_yz"/>
+    </resultMap>
+
+    <select id="findById_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM admins_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </select>
+
+    <select id="findByUsername_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM admins_ycf_yz WHERE username_ycf_yz = #{username_ycf_yz}
+    </select>
+
+    <select id="findAll_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM admins_ycf_yz
+    </select>
+
+    <select id="findByRole_ycf_yz" resultMap="BaseResultMap">
+        SELECT * FROM admins_ycf_yz WHERE role_ycf_yz = #{role_ycf_yz}
+    </select>
+
+    <insert id="insert_ycf_yz" parameterType="com.ycfyz.dormitory.entity.Admin" useGeneratedKeys="true" keyProperty="id_ycf_yz">
+        INSERT INTO admins_ycf_yz (
+            username_ycf_yz, password_ycf_yz, name_ycf_yz,
+            phone_ycf_yz, email_ycf_yz, role_ycf_yz,
+            status_ycf_yz, create_time_ycf_yz, update_time_ycf_yz
+        ) VALUES (
+            #{username_ycf_yz}, #{password_ycf_yz}, #{name_ycf_yz},
+            #{phone_ycf_yz}, #{email_ycf_yz}, #{role_ycf_yz},
+            #{status_ycf_yz}, NOW(), NOW()
+        )
+    </insert>
+
+    <update id="update_ycf_yz" parameterType="com.ycfyz.dormitory.entity.Admin">
+        UPDATE admins_ycf_yz
+        SET username_ycf_yz = #{username_ycf_yz},
+            name_ycf_yz = #{name_ycf_yz},
+            phone_ycf_yz = #{phone_ycf_yz},
+            email_ycf_yz = #{email_ycf_yz},
+            role_ycf_yz = #{role_ycf_yz},
+            status_ycf_yz = #{status_ycf_yz},
+            update_time_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <delete id="deleteById_ycf_yz">
+        DELETE FROM admins_ycf_yz WHERE id_ycf_yz = #{id_ycf_yz}
+    </delete>
+
+    <update id="updateStatus_ycf_yz">
+        UPDATE admins_ycf_yz
+        SET status_ycf_yz = #{status_ycf_yz},
+            update_time_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+
+    <update id="updatePassword_ycf_yz">
+        UPDATE admins_ycf_yz
+        SET password_ycf_yz = #{password_ycf_yz},
+            update_time_ycf_yz = NOW()
+        WHERE id_ycf_yz = #{id_ycf_yz}
+    </update>
+</mapper> 

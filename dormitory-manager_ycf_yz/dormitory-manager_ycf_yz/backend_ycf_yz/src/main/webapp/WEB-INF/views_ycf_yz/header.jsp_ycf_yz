@@ -1,0 +1,9 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<div style="background:#f0f0f0;padding:10px 20px;">
+    <h1>宿舍管理系统</h1>
+    <nav>
+        <a href="/login">登录</a> |
+        <a href="/dashboard">主控台</a>
+    </nav>
+</div>
+<hr/> 

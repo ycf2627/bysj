@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans:beans xmlns="http://www.springframework.org/schema/security"
+             xmlns:beans="http://www.springframework.org/schema/beans"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://www.springframework.org/schema/beans
+                                 http://www.springframework.org/schema/beans/spring-beans.xsd
+                                 http://www.springframework.org/schema/security
+                                 http://www.springframework.org/schema/security/spring-security.xsd">
+
+    <!-- 配置不需要认证的URL -->
+    <http pattern="/static/**" security="none"/>
+    <http pattern="/login" security="none"/>
+    <http pattern="/register" security="none"/>
+    <http pattern="/swagger-ui.html" security="none"/>
+    <http pattern="/swagger-resources/**" security="none"/>
+    <http pattern="/v2/api-docs" security="none"/>
+    <http pattern="/webjars/**" security="none"/>
+
+    <!-- 主要安全配置 -->
+    <http auto-config="true" use-expressions="true">
+        <!-- 添加JWT过滤器 -->
+        <custom-filter before="FORM_LOGIN_FILTER" ref="jwtAuthenticationFilter_ycf_yz"/>
+        
+        <!-- 登录配置 -->
+        <form-login
+                login-page="/login"
+                login-processing-url="/login"
+                default-target-url="/index"
+                authentication-failure-url="/login?error=true"
+                username-parameter="username"
+                password-parameter="password"/>
+
+        <!-- 登出配置 -->
+        <logout
+                logout-url="/logout"
+                logout-success-url="/login"
+                delete-cookies="JSESSIONID"/>
+
+        <!-- 记住我功能 -->
+        <remember-me
+                key="dormitoryKey"
+                token-validity-seconds="1209600"/>
+
+        <!-- 访问控制 -->
+        <intercept-url pattern="/admin/**" access="hasRole('ADMIN')"/>
+        <intercept-url pattern="/student/**" access="hasRole('STUDENT')"/>
+        <intercept-url pattern="/staff/**" access="hasRole('STAFF')"/>
+        <intercept-url pattern="/**" access="isAuthenticated()"/>
+
+        <!-- CSRF保护 -->
+        <csrf disabled="false"/>
+
+        <!-- 会话管理 -->
+        <session-management>
+            <concurrency-control max-sessions="1" expired-url="/login?expired=true"/>
+        </session-management>
+    </http>
+
+    <!-- 认证管理器配置 -->
+    <authentication-manager>
+        <authentication-provider>
+            <password-encoder ref="passwordEncoder"/>
+            <jdbc-user-service
+                    data-source-ref="dataSource"
+                    users-by-username-query="
+                        SELECT username, password, enabled 
+                        FROM users 
+                        WHERE username=?"
+                    authorities-by-username-query="
+                        SELECT username, role 
+                        FROM user_roles 
+                        WHERE username=?"/>
+        </authentication-provider>
+    </authentication-manager>
+
+    <!-- 密码加密器 -->
+    <beans:bean id="passwordEncoder" 
+                class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
+
+    <!-- 方法安全配置 -->
+    <global-method-security pre-post-annotations="enabled">
+        <expression-handler ref="methodSecurityExpressionHandler"/>
+    </global-method-security>
+
+    <beans:bean id="methodSecurityExpressionHandler"
+                class="org.springframework.security.access.expression.method.DefaultMethodSecurityExpressionHandler">
+        <beans:property name="permissionEvaluator" ref="permissionEvaluator"/>
+    </beans:bean>
+
+    <beans:bean id="permissionEvaluator"
+                class="com.ycfyz.security.CustomPermissionEvaluator"/>
+
+    <!-- JWT过滤器配置 -->
+    <beans:bean id="jwtAuthenticationFilter_ycf_yz" 
+                class="com.ycfyz.security.JwtAuthenticationFilter_ycf_yz"/>
+</beans:beans> 
